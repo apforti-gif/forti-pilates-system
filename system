@@ -1,0 +1,194 @@
+# Projeto Completo: Sistema de Agenda e Treinos de Pilates (Forti Fitness)
+
+Abaixo está um projeto **pronto para você colocar no GitHub**, com estrutura profissional, arquivos separados e código funcional.
+
+Você pode copiar e criar exatamente estes arquivos no seu repositório.
+
+---
+
+# 📁 Estrutura do Projeto
+
+```
+forti-pilates-system/
+│
+├── package.json
+├── README.md
+├── alunos.json
+├── app.js
+├── utils.js
+│
+└── treinos/
+      ├── treino_basico.md
+      ├── treino_idoso.md
+      ├── treino_coluna.md
+      └── treino_avancado.md
+```
+
+---
+
+# 📄 Arquivo: package.json
+
+```json
+{
+  "name": "forti-pilates-system",
+  "version": "1.0.0",
+  "description": "Sistema de organização de alunos e treinos do Studio Forti Fitness",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Aldri Paraíso Forti",
+  "license": "MIT"
+}
+```
+
+---
+
+# 📄 Arquivo: README.md
+
+```markdown
+# Forti Pilates System
+
+Sistema simples para organização de **alunos, horários e treinos** do Studio Forti Fitness.
+
+## Funcionalidades
+- Listar alunos
+- Buscar aluno por nome
+- Listar todos os treinos
+- Exibir treino específico
+
+## Como rodar
+1. Instale Node.js
+2. No terminal:
+```
+
+npm install
+npm start
+
+```
+3. O sistema rodará mostrando a lista de alunos.
+```
+
+```
+```
+
+---
+
+# 📄 Arquivo: alunos.json
+
+```json
+[
+  {
+    "nome": "Cida",
+    "horario": "Terça 09:00",
+    "observacoes": "Sensação de 'zoom na cabeça' pós-Covid"
+  },
+  {
+    "nome": "João",
+    "horario": "Quinta 18:00",
+    "observacoes": "Dor lombar leve"
+  },
+  {
+    "nome": "Carla",
+    "horario": "Sexta 07:00",
+    "observacoes": "Fraqueza no core, iniciando Pilates"
+  }
+]
+```
+
+---
+
+# 📄 Arquivo: app.js
+
+```javascript
+import alunos from "./alunos.json" with { type: "json" };
+import { listarTreinos, mostrarTreino } from "./utils.js";
+
+console.log("=== ALUNOS REGISTRADOS ===\n");
+alunos.forEach(a => {
+  console.log(`${a.nome} - ${a.horario} (${a.observacoes})`);
+});
+
+console.log("\n=== TREINOS DISPONÍVEIS ===\n");
+listarTreinos();
+
+console.log("\n=== EXEMPLO: TREINO BÁSICO ===\n");
+mostrarTreino("treino_basico.md");
+```
+
+---
+
+# 📄 Arquivo: utils.js
+
+```javascript
+import fs from "fs";
+import path from "path";
+
+export function listarTreinos() {
+  const dir = "./treinos";
+  const arquivos = fs.readdirSync(dir);
+  arquivos.forEach(a => console.log("- " + a));
+}
+
+export function mostrarTreino(nome) {
+  const caminho = path.join("./treinos", nome);
+  const conteudo = fs.readFileSync(caminho, "utf-8");
+  console.log(conteudo);
+}
+```
+
+---
+
+# 📄 Pasta: treinos
+
+## treino_basico.md
+
+```markdown
+# Treino Básico
+- Respiração diafragmática
+- Mobilização da coluna
+- Ponte
+- Centenas
+- Alongamento final
+```
+
+## treino_idoso.md
+
+```markdown
+# Treino para Idosos
+- Mobilidade leve
+- Fortalecimento de glúteos
+- Equilíbrio assistido
+- Alongamentos
+```
+
+## treino_coluna.md
+
+```markdown
+# Treino para Coluna
+- Gato-vaca
+- Extensões leves
+- Estabilização lombar
+- Alongamento de isquiotibiais
+```
+
+## treino_avancado.md
+
+```markdown
+# Treino Avançado
+- Prancha completa
+- Teaser
+- Swan avançado
+- Side bend
+```
+
+```
+
+---
+
+Este projeto já está pronto para ser copiado e colocado no GitHub.
+
+Se quiser, posso gerar um **README estilizado**, ou preparar um **passo a passo de como subir isso no GitHub pelo celular ou computador**.
+
+```
